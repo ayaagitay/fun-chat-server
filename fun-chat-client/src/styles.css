@@ -1,0 +1,137 @@
+.app {
+  font-family: system-ui, Arial, sans-serif;
+  padding: 16px;
+}
+pre {
+  background: #111;
+  color: #0f0;
+  padding: 12px;
+  border-radius: 8px;
+}
+button {
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+
+.about {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.about__card {
+  max-width: 600px;
+  width: 100%;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+}
+
+.about__title {
+  margin-bottom: 20px;
+}
+
+.about__text {
+  margin: 10px 0;
+}
+
+.about__author {
+  display: inline-block;
+  margin: 16px 0;
+}
+
+.about__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.about__button {
+  padding: 8px 70px;
+  cursor: pointer;
+}
+
+
+
+.page {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  padding: 16px;
+}
+
+.card {
+  width: 320px;
+  height: 230px;
+  max-width: 100%;
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 20px;
+  background: #fff;
+}
+
+.title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  font-size: 18px;
+}
+
+.input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: #222;
+}
+
+.error {
+  min-height: 14px;
+  color: #c00;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.actions {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.btn {
+  height: 36px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: #eee;
+  font-size: 14px;
+  cursor: pointer;
+  width: fit-content;
+  padding: 0 50px;
+  justify-self: center;
+}
+
+.btn--link {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: #000;
+}
