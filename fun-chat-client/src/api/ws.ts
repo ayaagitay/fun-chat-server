@@ -19,7 +19,7 @@ export function connectWs(url: string): void {
     console.log("📩 RAW WS:", e.data);
   });
 
-  ws.addEventListener("open", () => console.log("✅ WS OPEN"));
+  ws.addEventListener("open", () => console.log("WS OPEN"));
   ws.addEventListener("message", (e) => {
     try {
       const data = JSON.parse(String(e.data)) as Json;
@@ -27,8 +27,8 @@ export function connectWs(url: string): void {
     } catch {
     }
   });
-  ws.addEventListener("close", () => console.log("🔌 WS CLOSED"));
-  ws.addEventListener("error", () => console.log("❌ WS ERROR"));
+  ws.addEventListener("close", () => console.log("WS CLOSED"));
+  ws.addEventListener("error", () => console.log("WS ERROR"));
 }
 
 export function sendWs(type: string, payload: Json): string {

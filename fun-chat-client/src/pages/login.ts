@@ -1,4 +1,11 @@
 import { sendWs, onWsMessage } from "../api/ws";
+import { navigate } from "../router";
+
+type Json = Record<string, unknown>;
+
+function isObject(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null;
+}
 
 export function renderLoginPage(root: HTMLElement): void {
   root.innerHTML = `
@@ -44,28 +51,6 @@ export function renderLoginPage(root: HTMLElement): void {
   const loginError = document.getElementById("login-error") as HTMLSpanElement;
   const passwordError = document.getElementById("password-error") as HTMLSpanElement;
 
-  onWsMessage((data) => {
-    console.log("📩 WS IN:", data);
-
-    if (data.type === "ERROR") {
-      const payload = data.payload;
-      const msg =
-      typeof payload === "object" && payload !== null && "error" in payload
-      ? String((payload as { error: unknown }).error)
-      : "Login error";
-
-      passwordError.textContent = msg;
-    }
-
-    if (data.type === "USER_LOGIN_SUCCESS") {
-      console.log("🎉 LOGIN SUCCESS");
-    }
-  });
-
-  const unsubscribe = onWsMessage((data) => {
-    console.log("📩 WS IN:", data);
-  });
-
   function validateLogin(value: string): boolean {
     if (value.trim().length < 5) {
       loginError.textContent = "Login must be at least 5 characters";
@@ -77,14 +62,12 @@ export function renderLoginPage(root: HTMLElement): void {
 
   function validatePassword(value: string): boolean {
     if (value.length < 4) {
-      passwordError.textContent =
-        "Password length must be more than 4 characters";
+      passwordError.textContent = "Password length must be more than 4 characters";
       return false;
     }
 
     if (!/[a-z]/.test(value) || !/[A-Z]/.test(value)) {
-      passwordError.textContent =
-        "Use both lowercase and uppercase letters";
+      passwordError.textContent = "Use both lowercase and uppercase letters";
       return false;
     }
 
@@ -92,19 +75,51 @@ export function renderLoginPage(root: HTMLElement): void {
     return true;
   }
 
+
+  const off = onWsMessage((data: Json) => {
+
+    console.log("WS IN:", data);
+
+
+    if (data.type === "ERROR") {
+      const payload = data.payload;
+      const msg =
+        isObject(payload) && "error" in payload ? String(payload.error) :
+        isObject(payload) && "message" in payload ? String(payload.message) :
+        "Login error";
+
+      passwordError.textContent = msg;
+      return;
+    }
+
+
+    if (data.type === "USER_LOGIN") {
+      const payload = data.payload;
+
+      if (isObject(payload) && "user" in payload && isObject(payload.user) && "login" in payload.user) {
+        
+        localStorage.setItem("me", JSON.stringify(payload.user));
+
+        off();
+        navigate("/");
+      }
+    }
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    console.log("🟡 SUBMIT CLICKED"); // 👈 ADD THIS
 
     const ok1 = validateLogin(loginInput.value);
     const ok2 = validatePassword(passwordInput.value);
     if (!ok1 || !ok2) return;
 
+    passwordError.textContent = "";
+
     sendWs("USER_LOGIN", {
-        user: {
+      user: {
         login: loginInput.value.trim(),
         password: passwordInput.value,
-        },
+      },
     });
   });
 }

@@ -11,9 +11,8 @@ export function startApp(): void {
   initRouter((path) => {
     if (path === "/login") renderLoginPage(root);
     else if (path === "/about") renderAboutPage(root);
-    else renderMainPage(root); // default "/"
+    else renderMainPage(root);
   });
 
-  // first render
-  navigate(location.pathname);
+  navigate("/login");
 }
